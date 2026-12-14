@@ -51,7 +51,7 @@ pipeline {
             steps {
                 echo 'Starting SonarQube analysis...'
 
-                withSonarQubeEnv('SonarQube') {
+                withSonarQubeEnv('SonarQube-Local') {
 
                     withCredentials([
                         string(
@@ -62,8 +62,8 @@ pipeline {
 
                         bat '''
                         mvn org.sonarsource.scanner.maven:sonar-maven-plugin:5.8.0.7211:sonar ^
-                        -Dsonar.projectKey=elictricitybill ^
-                        -Dsonar.projectName=ElectricityBill ^
+                        -Dsonar.projectKey=electricitybill ^
+                        -Dsonar.projectName=electricitybill ^
                         -Dsonar.token=%SONAR_TOKEN%
                         '''
 
@@ -77,6 +77,7 @@ pipeline {
                 timeout(time: 5, unit: 'MINUTES') {
                     script {
                         def qg = waitForQualityGate()
+
                         echo "SonarQube Quality Gate: ${qg.status}"
 
                         if (qg.status != 'OK') {
@@ -95,7 +96,7 @@ pipeline {
         }
 
         failure {
-            echo 'Pipeline failed. Check Jenkins console output.'
+            echo 'Pipeline failed. Check console output.'
         }
     }
 }
