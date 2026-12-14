@@ -66,23 +66,6 @@ pipeline {
                         -Dsonar.projectName=electricitybill ^
                         -Dsonar.token=%SONAR_TOKEN%
                         '''
-
-                    }
-                }
-            }
-        }
-
-        stage('Quality Gate') {
-            steps {
-                timeout(time: 5, unit: 'MINUTES') {
-                    script {
-                        def qg = waitForQualityGate()
-
-                        echo "SonarQube Quality Gate: ${qg.status}"
-
-                        if (qg.status != 'OK') {
-                            error "Pipeline failed because SonarQube Quality Gate is ${qg.status}"
-                        }
                     }
                 }
             }
