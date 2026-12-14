@@ -2,6 +2,7 @@
 package com.example.elictricitybill;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import org.junit.jupiter.api.Test;
 
@@ -34,7 +35,9 @@ public class AppTest {
 
     @Test
     public void testBillForNegativeUnits() {
-        assertEquals(40.0, App.calculateBill(-5));
+        assertThrows(
+            IllegalArgumentException.class,
+            () -> App.calculateBill(-5)
+        );
     }
-
 }
