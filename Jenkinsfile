@@ -47,6 +47,13 @@ pipeline {
             }
         }
 
+        stage('Package') {
+            steps {
+                echo 'Packaging Java application...'
+                bat 'mvn package -DskipTests'
+            }
+        }
+
         stage('SonarQube Analysis') {
             steps {
                 echo 'Starting SonarQube analysis...'
@@ -71,11 +78,40 @@ pipeline {
             }
         }
 
+        stage('Docker Build') {
+            steps {
+                echo 'Building Docker image...'
+
+                bat 'docker build -t jayanthi1406/electricitybill:latest .'
+            }
+        }
+
+        stage('Docker Hub Push') {
+            steps {
+                echo 'Pushing image to Docker Hub...'
+
+                withCredentials([
+                    usernamePassword(
+                        credentialsId: 'docker-creds',
+                        usernameVariable: 'DOCKER_USER',
+                        passwordVariable: 'DOCKER_PASS'
+                    )
+                ]) {
+
+                    bat '''
+                    echo %DOCKER_PASS% | docker login -u %DOCKER_USER% --password-stdin
+                    docker push jayanthi1406/electricitybill:latest
+                    docker logout
+                    '''
+                }
+            }
+        }
+
     }
 
     post {
         success {
-            echo 'Build, Tests and SonarQube Analysis completed successfully!'
+            echo 'Complete DevOps Pipeline Executed Successfully!'
         }
 
         failure {
