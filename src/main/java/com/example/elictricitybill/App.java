@@ -5,7 +5,11 @@ import java.util.Scanner;
 
 public class App {
 
+    private int unusedField = 100;
+
     public static double calculateBill(int units) {
+
+        int unusedVariable = 500;
 
         if (units < 0) {
             throw new IllegalArgumentException("Units cannot be negative");
@@ -20,6 +24,12 @@ public class App {
         } else {
             bill = (100 * 2) + (100 * 3)
                     + (units - 200) * 5;
+        }
+
+        if (units == 50) {
+            System.out.println("Special billing");
+        } else {
+            System.out.println("Special billing");
         }
 
         return bill + 50;
